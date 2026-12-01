@@ -44,7 +44,7 @@ The historical linker map attributes 1,548 bytes of linked library code to its 1
 
 ## Earlier ESP32-S3 measurements
 
-The results below are retained from existing device reports dated 2026-11-09; they predate the current productization and are not current-revision measurements. The reports identify ESP32-S3 at 240 MHz with Arduino-ESP32 3.3.10 / Xtensa GCC 14.2.0. Each timing is a reported mean and min/max range on its documented representative input, not a current verification claim.
+The results below are from device reports dated 2026-11-09. They are historical and are not current-source measurements. The reports identify ESP32-S3 at 240 MHz with Arduino-ESP32 3.3.10 / Xtensa GCC 14.2.0. Each timing is a reported mean and min/max range on its documented representative input, not a current verification claim.
 
 | API | Historical timing at 240 MHz |
 |---|---:|
