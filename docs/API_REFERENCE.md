@@ -68,7 +68,7 @@ The parity API maps 32 data bits into positions 1..38, stores six positional par
 
 `tests/test_audit_differential.c` independently exercises all 14 APIs. Checks use explicit `CHECK` logic, not `assert()`, so they remain active with `NDEBUG`. Matrix results and limits are in `docs/TESTING.md`.
 
-Historical ESP32-S3 evidence covers all 14 APIs before the current product namespace and source-layout migration. The current revision is HW NOT VERIFIED. Historical configuration and measurements are distinguished in `docs/PERFORMANCE.md`.
+Historical ESP32-S3 evidence covers all 14 APIs. Current source revision: **HW NOT VERIFIED**. Historical configuration and measurements are distinguished in `docs/PERFORMANCE.md`.
 
 
 

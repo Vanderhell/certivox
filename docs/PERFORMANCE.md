@@ -1,8 +1,8 @@
 ﻿# Performance and memory
 
-## Historical pre-productization measurements
+## Historical ESP32-S3 measurements
 
-Previously measured on an ESP32-S3 (revision 0.2, 240 MHz, 40 MHz XTAL), before the current namespace and source-layout migration, using ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O2`, and production `src/*.c` compiled as C99. The validation image ran all 14 public API checks successfully. Each timing is the median and min/max across 21 samples, with a paired no-op batch subtracted. The measured empty-loop/no-op baseline was 15 cycles per call. `certivox_crc_combine_u32` used length 32,768; CRC buffer APIs used 32 bytes; the remaining inputs are listed in the metadata below. Numbers are cycles/call, not wall-clock estimates. The CRC timing varies with payload contents and size.
+An earlier ESP32-S3 run (revision 0.2, 240 MHz, 40 MHz XTAL) used ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O2`, and C99 production sources. The validation image ran all 14 public API checks successfully. Each timing is the median and min/max across 21 samples, with a paired no-op batch subtracted. The measured empty-loop/no-op baseline was 15 cycles per call. `certivox_crc_combine_u32` used length 32,768; CRC buffer APIs used 32 bytes; the remaining inputs are listed in the metadata below. Numbers are cycles/call, not wall-clock estimates. The CRC timing varies with payload contents and size.
 
 | API | Representative input | Min | Median | Max |
 |---|---|---:|---:|---:|
@@ -21,7 +21,7 @@ Previously measured on an ESP32-S3 (revision 0.2, 240 MHz, 40 MHz XTAL), before 
 | `certivox_secded_parity_u32` | data `A55A1234` | 398.94 | 400.01 | 401.45 |
 | `certivox_secded_check_u32` | data `A55A1234`, independently computed checks | 1,645.02 | 1,646.48 | 1,647.52 |
 
-The benchmark dispatches through volatile function pointers and folds every result into a volatile sink to prevent elimination. These are historical board observations from before the current namespace and source-layout migration; they are not measurements of the current revision or universal timing guarantees. ESP-IDF boot/runtime and the test harness are not included in the isolated library size below.
+The benchmark dispatches through volatile function pointers and folds every result into a volatile sink to prevent elimination. These historical board observations are not measurements of the current source revision or universal timing guarantees. ESP-IDF boot/runtime and the test harness are not included in the isolated library size below.
 
 The historical linker map attributes 1,548 bytes of linked library code to its 14 API translation units in this all-APIs-referenced image:
 

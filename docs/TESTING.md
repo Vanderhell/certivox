@@ -31,11 +31,7 @@ Strict warnings are enabled by `CERTIVOX_STRICT_WARNINGS=ON`: GCC/Clang use `-Wa
 | GCC ASan | NOT RUN: MinGW linker lacks `-lasan`; WSL process creation returned `E_ACCESSDENIED` |
 | GCC UBSan | NOT RUN: MinGW linker lacks `-lubsan`; WSL process creation returned `E_ACCESSDENIED` |
 
-The package-install `find_package(Certivox)` consumer, `add_subdirectory` consumer, and direct-source C99 example were configured, built and executed successfully with GCC 16.1.0. The example links the documented Hamming(7,4) helper source dependency. Historical remote CI below was run against a pre-productization revision and does not validate the current namespaced source revision.
-
-## Historical remote GitHub Actions
-
-Workflow [43016178113](https://github.com/Vanderhell/certivox/actions/runs/43016178113) on pre-productization commit `48d7eeef414b7869358ffcf889949cd1e206106f` completed 8/8 jobs. This is historical evidence only; it does not validate the present namespace/layout changes. Current-revision remote Actions have not run.
+The package-install `find_package(Certivox)` consumer, `add_subdirectory` consumer, and direct-source C99 example were configured, built and executed successfully with GCC 16.1.0. The example links the documented Hamming(7,4) helper source dependency.
 
 ## Reproduce
 
@@ -57,9 +53,7 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## ESP32-S3 status
 
-**Current product revision: HW NOT VERIFIED.** Historical validation reports recorded successful calls for all 14 pre-productization APIs on an ESP32-S3. Those runs predate the product namespace and file migration, and have not been repeated against this revision. The validation source is retained under `tests/hardware/esp32s3/`; no device was programmed as part of this audit pass.
-
-The earlier firmware result included a corrected SECDED test-oracle defect; no production change was needed. Historical cycle and footprint values are identified separately in `docs/PERFORMANCE.md`. They are evidence for the earlier build configuration, not current-revision measurements.
+Current source revision: **HW NOT VERIFIED**. Historical ESP32-S3 checks reported successful calls for all 14 APIs. Their cycle and footprint data are identified separately in `docs/PERFORMANCE.md` and do not represent measurements of the current source revision.
 
 ## Known limits
 
