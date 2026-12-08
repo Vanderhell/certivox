@@ -38,14 +38,6 @@ target_link_libraries(your_target PRIVATE Certivox::Certivox)
 For direct C99 integration, compile the required `src/certivox_*.c` source units. `certivox_hamming84_encode` additionally requires `certivox_hamming74_encode`.
 ## Documentation
 
-| Need | Read |
-|---|---|
-| Choose a primitive | [Family guide](docs/FAMILY_GUIDE.md) |
-| Check every function and contract | [API reference](docs/API_REFERENCE.md) |
-| Reproduce tests and see validation limits | [Testing report](docs/TESTING.md) |
-| Review design and dependencies | [Architecture](docs/ARCHITECTURE.md) |
-| See measured or pending performance data | [Performance](docs/PERFORMANCE.md) |
-
 ## At a glance
 
 The public surface consists of 14 headers and 14 callable API entries under include/. Implementations are in src/ and tests are in tests/. State, buffers and output ownership are explicit in each header contract.
@@ -56,7 +48,7 @@ The CMake test option is CERTIVOX_BUILD_TESTS (off by default for dependency con
 
 All 14 public APIs have direct enabled tests. The audit differential suite adds 100,000 deterministic reference comparisons per applicable CRC operation and 100,000 full-width SECDED inputs. GCC, ClangCL and MSVC Debug/Release results and sanitizer status are recorded in [docs/TESTING.md](docs/TESTING.md).
 
-Historical ESP32-S3 evidence covers all 14 API checks. The current source revision is **HW NOT VERIFIED**. Earlier cycle and footprint records are identified in [docs/PERFORMANCE.md](docs/PERFORMANCE.md). No CRC or ECC operation is a substitute for authenticated integrity protection.
+No CRC or ECC operation is a substitute for authenticated integrity protection.
 
 Detailed overflow, rounding, invalid-input, memory-ownership and state rules are defined by the public headers and API reference. Do not infer them from the product name alone.
 

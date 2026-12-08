@@ -1,4 +1,4 @@
-﻿# Certivox family guide
+# Certivox family guide
 
 ## What this family solves
 
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Complexity and footprint
 
-The product is split into independent translation units. Exact flash, RAM, stack, and cycle costs depend on the selected functions, compiler, optimization, and MCU; unmeasured values remain explicitly marked PENDING in the testing documentation.
+The product is split into independent translation units. Resource use depends on the selected functions, compiler, optimization settings, and target MCU.
 
 ## Validation boundary
 

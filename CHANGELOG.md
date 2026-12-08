@@ -13,4 +13,3 @@ constants use the corresponding `CERTIVOX_*` names. The complete old-to-new publ
 - Made tests, examples and benchmarks opt-in for consuming projects.
 - Added isolated C header compilation checks and C++ public-header smoke test.
 - Retained original test/oracle and hardware validation inputs for auditability.
-- Current ESP32-S3 validation for this revision remains HW NOT VERIFIED.

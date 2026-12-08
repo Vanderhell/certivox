@@ -1,4 +1,4 @@
-﻿# Contributing
+# Contributing
 
 Contributions should preserve the documented C99 API contracts, deterministic
 behavior, caller ownership of buffers and state, and the absence of mandatory
@@ -10,5 +10,5 @@ checks must not depend on `assert()` because Release builds may define
 `NDEBUG`. Keep reference implementations independent from production code.
 
 Use a focused pull request with a description of the affected APIs, behavior,
-test commands and any compiler or hardware configurations not run. Do not add
+test commands and the compiler or hardware configurations used. Do not add
 unmeasured performance claims.

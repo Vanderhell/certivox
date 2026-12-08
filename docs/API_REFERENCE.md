@@ -50,28 +50,6 @@ The encoder accepts nibbles 0..15, adds overall even parity, and preserves outpu
 
 The parity API maps 32 data bits into positions 1..38, stores six positional parity bits in check bits 0..5 and overall parity in bit 6. Check API returns `INVALID` for a null output pointer or reserved check bit 7, corrects any single-bit error across the 39-bit codeword, detects any double-bit error, and preserves the caller's output for reserved-bit or uncorrectable input. Three or more bit errors are outside the SECDED guarantee and may be miscorrected or appear clean. These functions do not protect against intentional modification.
 
-## Direct test mapping
-
-| API | Direct test |
-|---|---|
-| `certivox_crc8_compute` | `tests/test_crc8_compute.c` |
-| `certivox_crc16_compute` | `tests/test_crc16_compute.c` |
-| `certivox_crc24_compute` | `tests/test_crc24_compute.c` |
-| `certivox_crc32_compute` | `tests/test_crc32_compute.c` |
-| `certivox_crc64_compute` | `tests/test_crc64_compute.c` |
-| `certivox_crc_update_byte_u32` | `tests/test_crc_update_byte_u32.c` |
-| `certivox_crc_combine_u32` | `tests/test_crc_combine_u32.c` |
-| `certivox_crc_reflect_poly_u32` | `tests/test_crc_reflect_poly_u32.c` |
-| `certivox_hamming74_encode` / `certivox_hamming74_decode` | `tests/test_hamming74_encode.c` / `tests/test_hamming74_decode.c` |
-| `certivox_hamming84_encode` / `certivox_hamming84_decode` | `tests/test_hamming84_encode.c` / `tests/test_hamming84_decode.c` |
-| `certivox_secded_parity_u32` / `certivox_secded_check_u32` | `tests/test_secded_parity_u32.c` / `tests/test_secded_check_u32.c` |
-
-`tests/test_audit_differential.c` independently exercises all 14 APIs. Checks use explicit `CHECK` logic, not `assert()`, so they remain active with `NDEBUG`. Matrix results and limits are in `docs/TESTING.md`.
-
-Historical ESP32-S3 evidence covers all 14 APIs. Current source revision: **HW NOT VERIFIED**. Historical configuration and measurements are distinguished in `docs/PERFORMANCE.md`.
-
-
-
 ## Migration from version 0.1.x
 
 Version 0.2.0 changes public symbol and header names. Update each `cv_*` identifier to its `certivox_*` form and drop the redundant `cv_` segment from the header basename. This is a source/ABI break; no old-name compatibility aliases are exported.
