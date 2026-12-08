@@ -15,19 +15,20 @@ extern "C" {
 #include <certivox/secded_check_u32.h>
 #include <certivox/secded_parity_u32.h>
 
-#include "impl/certivox_crc16_compute.c"
-#include "impl/certivox_crc24_compute.c"
-#include "impl/certivox_crc32_compute.c"
-#include "impl/certivox_crc64_compute.c"
-#include "impl/certivox_crc8_compute.c"
-#include "impl/certivox_crc_combine_u32.c"
-#include "impl/certivox_crc_reflect_poly_u32.c"
-#include "impl/certivox_hamming74_decode.c"
-#include "impl/certivox_hamming74_encode.c"
-#include "impl/certivox_hamming84_decode.c"
-#include "impl/certivox_hamming84_encode.c"
-#include "impl/certivox_secded_check_u32.c"
-#include "impl/certivox_secded_parity_u32.c"
+#include "certivox_crc16_compute.c"
+#include "certivox_crc24_compute.c"
+#include "certivox_crc32_compute.c"
+#include "certivox_crc64_compute.c"
+#include "certivox_crc8_compute.c"
+#include "certivox_crc_combine_u32.c"
+#include "certivox_crc_reflect_poly_u32.c"
+#include "certivox_crc_update_byte_u32.c"
+#include "certivox_hamming74_decode.c"
+#include "certivox_hamming74_encode.c"
+#include "certivox_hamming84_decode.c"
+#include "certivox_hamming84_encode.c"
+#include "certivox_secded_check_u32.c"
+#include "certivox_secded_parity_u32.c"
 }
 
 static bool check(bool condition)
@@ -75,6 +76,11 @@ static bool run_checks(uint32_t *checksum, uint32_t *cycle_min, uint32_t *cycle_
     pass &= check(certivox_crc24_compute(vector, 9u, &crc24) && crc24 == UINT32_C(0x21CF02));
     pass &= check(certivox_crc32_compute(vector, 9u, &crc32) && crc32 == UINT32_C(0xCBF43926));
     pass &= check(certivox_crc64_compute(vector, 9u, &crc64) && crc64 == UINT64_C(0x6C40DF5F0B497347));
+    const uint8_t first_byte = (uint8_t)'1';
+    const uint32_t raw_after_first_byte = certivox_crc_update_byte_u32(
+        UINT32_MAX, first_byte, UINT32_C(0xEDB88320));
+    pass &= check(raw_after_first_byte ==
+        (crc32_oracle(&first_byte, 1u) ^ UINT32_MAX));
 
     uint32_t reflected = 0u;
     pass &= check(certivox_crc_reflect_poly_u32(UINT32_C(0x04C11DB7), 32u, &reflected)
